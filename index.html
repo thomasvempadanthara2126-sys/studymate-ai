@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cosmic-purple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyMate AI — Futuristic Student Productivity Hub</title>
+  <meta name="description" content="StudyMate AI is an AI-powered student productivity workspace featuring a study planner, smart notes, quiz generator, assignment tracker, and progress analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">StudyMate <span class="gradient-text">AI</span></span>
+            <span class="brand-tag">Student Workspace</span>
+          </div>
+        </a>
+        <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-label">Overview</span>
+          <button class="nav-item active" data-view="dashboard" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            </span>
+            <span class="nav-text">Dashboard</span>
+          </button>
+          <button class="nav-item" data-view="assistant" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17z"/><path d="M19 14l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7z"/></svg>
+            </span>
+            <span class="nav-text">AI Study Assistant</span>
+            <span class="nav-pill">AI</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">Study Tools</span>
+          <button class="nav-item" data-view="planner" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+            </span>
+            <span class="nav-text">Study Planner</span>
+            <span class="nav-badge" id="navPlannerBadge">0</span>
+          </button>
+          <button class="nav-item" data-view="notes" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            </span>
+            <span class="nav-text">Notes Manager</span>
+            <span class="nav-badge" id="navNotesBadge">0</span>
+          </button>
+          <button class="nav-item" data-view="quiz" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <span class="nav-text">AI Quiz Generator</span>
+          </button>
+          <button class="nav-item" data-view="assignments" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span class="nav-text">Assignment Tracker</span>
+            <span class="nav-badge warn" id="navAssignmentsBadge">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">Insights &amp; Account</span>
+          <button class="nav-item" data-view="progress" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 6-6"/></svg>
+            </span>
+            <span class="nav-text">Progress Dashboard</span>
+          </button>
+          <button class="nav-item" data-view="settings" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <span class="nav-text">Profile &amp; Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-card" id="cloudStatusCard">
+          <div class="sync-dot"></div>
+          <div class="sync-info">
+            <span class="sync-title">Local Storage Active</span>
+            <span class="sync-sub">Firebase &amp; Gemini Ready</span>
+          </div>
+        </div>
+        <button class="sidebar-profile-btn" data-view="settings" type="button">
+          <div class="avatar-circle" id="sidebarAvatar">ST</div>
+          <div class="profile-meta">
+            <span class="profile-name" id="sidebarUserName">Alex Rivera</span>
+            <span class="profile-role" id="sidebarUserRole">Computer Science</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open navigation menu" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="topbarTitle">Dashboard</h1>
+            <p id="topbarSubtitle">Your daily academic command center</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="date-chip" id="topbarDateChip"></div>
+          <button class="btn btn-secondary btn-sm" id="quickLogHoursBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Log Study</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="topbarQuickAddBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Quick Task</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="main-content" id="mainContent">
+        <!-- 1. DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard" aria-labelledby="topbarTitle">
+          <div class="welcome-banner card glass">
+            <div class="welcome-copy">
+              <span class="pill-badge">
+                <span class="pulse-dot"></span>
+                AI-Powered Study Flow
+              </span>
+              <h2 id="dashboardWelcomeTitle">Welcome back, Alex!</h2>
+              <p id="dashboardWelcomeSummary">You have 0 study tasks scheduled for today and 0 pending assignments. Ready to build momentum?</p>
+              <div class="quick-actions-row">
+                <button class="btn btn-primary" data-action="quick-task" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Study Task
+                </button>
+                <button class="btn btn-secondary" data-action="quick-assignment" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  New Assignment
+                </button>
+                <button class="btn btn-secondary" data-go-view="assistant" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/></svg>
+                  Ask AI Assistant
+                </button>
+                <button class="btn btn-secondary" data-go-view="quiz" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  Practice Quiz
+                </button>
+              </div>
+            </div>
+
+            <!-- Built-in Focus Timer Widget -->
+            <div class="focus-timer-card">
+              <div class="focus-header">
+                <span class="focus-label">Focus Timer</span>
+                <select id="focusSubjectSelect" class="select-compact" aria-label="Focus session subject">
+                  <option value="General Study">General Study</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Physics">Physics</option>
+                  <option value="History">History</option>
+                </select>
+              </div>
+              <div class="timer-display" id="focusTimerDisplay">25:00</div>
+              <div class="timer-presets">
+                <button class="chip-btn active" data-minutes="25" type="button">25m</button>
+                <button class="chip-btn" data-minutes="45" type="button">45m</button>
+                <button class="chip-btn" data-minutes="15" type="button">15m</button>
+              </div>
+              <div class="timer-controls">
+                <button class="btn btn-primary btn-sm" id="focusStartPauseBtn" type="button">Start Focus</button>
+                <button class="btn btn-ghost btn-sm" id="focusResetBtn" type="button">Reset</button>
+                <button class="btn btn-secondary btn-sm" id="focusCompleteNowBtn" type="button" title="Log elapsed focus time">Log</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Stats Grid -->
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <div class="kpi-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Total Study Hours</span>
+                <strong class="kpi-value" id="dashTotalHours">0.0 hrs</strong>
+                <span class="kpi-meta" id="dashHoursMeta">Goal: 4.0 hrs/day</span>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Today's Study Tasks</span>
+                <strong class="kpi-value" id="dashTodayCount">0</strong>
+                <span class="kpi-meta" id="dashTodayMeta">0 completed today</span>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Pending Assignments</span>
+                <strong class="kpi-value" id="dashPendingAssignments">0</strong>
+                <span class="kpi-meta" id="dashAssignmentsMeta">All caught up</span>
+              </div>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Completed Tasks</span>
+                <strong class="kpi-value" id="dashCompletedTasks">0</strong>
+                <span class="kpi-meta" id="dashCompletionRate">0% completion rate</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Dashboard Split Grid -->
+          <div class="dashboard-grid">
+            <section class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Today's Study Overview</h3>
+                  <p class="panel-sub">Scheduled sessions &amp; tasks for today</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-go-view="planner" type="button">Open Planner &rarr;</button>
+              </div>
+              <div class="panel-list" id="dashTodayList"></div>
+            </section>
+
+            <section class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Upcoming Deadlines</h3>
+                  <p class="panel-sub">Assignments needing attention</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-go-view="assignments" type="button">All Assignments &rarr;</button>
+              </div>
+              <div class="panel-list" id="dashDeadlinesList"></div>
+            </section>
+
+            <section class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Recent Notes</h3>
+                  <p class="panel-sub">Quick jump back into your study notes</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-go-view="notes" type="button">Notes Manager &rarr;</button>
+              </div>
+              <div class="panel-list" id="dashRecentNotes"></div>
+            </section>
+
+            <section class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Daily Goal Progress</h3>
+                  <p class="panel-sub">Today's study time vs your daily target</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-go-view="progress" type="button">Full Analytics &rarr;</button>
+              </div>
+              <div class="goal-widget" id="dashGoalWidget"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 2. AI STUDY ASSISTANT VIEW -->
+        <section class="view" id="view-assistant" aria-label="AI Study Assistant">
+          <div class="assistant-layout">
+            <aside class="card assistant-sidebar">
+              <div class="assistant-status-box">
+                <div class="ai-badge-ring">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/></svg>
+                </div>
+                <div>
+                  <h3>StudyMate Tutor</h3>
+                  <p class="muted-text" id="assistantModeLabel">Smart Local Engine (Gemini Proxy Ready)</p>
+                </div>
+              </div>
+
+              <div class="assistant-section">
+                <h4>Quick Study Prompts</h4>
+                <div class="prompt-chips" id="assistantPromptChips">
+                  <button class="prompt-chip" data-prompt="What should I focus on today based on my tasks and assignments?" type="button">Plan my study day from my tasks</button>
+                  <button class="prompt-chip" data-prompt="Explain Big O notation in simple terms with examples." type="button">Explain Big O notation simply</button>
+                  <button class="prompt-chip" data-prompt="Summarize the key stages of cellular respiration." type="button">Summarize cellular respiration</button>
+                  <button class="prompt-chip" data-prompt="Give me 5 active recall tips for exam preparation." type="button">Active recall exam tips</button>
+                  <button class="prompt-chip" data-prompt="Help me understand derivatives in calculus step by step." type="button">Calculus derivatives guide</button>
+                </div>
+              </div>
+
+              <div class="assistant-section">
+                <h4>AI Integration Architecture</h4>
+                <p class="small-info">
+                  Designed for secure Gemini API calls via a backend endpoint (<code>/api/gemini</code>) so no API keys are ever exposed in the browser.
+                </p>
+                <button class="btn btn-secondary btn-sm full-width" id="assistantApiInfoBtn" type="button">View API Integration Status</button>
+              </div>
+
+              <div class="assistant-footer-actions">
+                <button class="btn btn-ghost btn-sm full-width" id="clearChatBtn" type="button">Clear Conversation</button>
+              </div>
+            </aside>
+
+            <div class="card chat-container">
+              <div class="chat-header">
+                <div class="chat-header-info">
+                  <span class="status-dot online"></span>
+                  <div>
+                    <h3>AI Study Conversation</h3>
+                    <span class="muted-text">Ask about concepts, study schedules, summaries, or exam prep</span>
+                  </div>
+                </div>
+                <select id="assistantSubjectContext" class="select-compact" aria-label="Subject context">
+                  <option value="General">All Subjects</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Physics">Physics</option>
+                  <option value="History">History</option>
+                </select>
+              </div>
+
+              <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+              <form class="chat-input-bar" id="chatForm" novalidate>
+                <textarea
+                  id="chatInput"
+                  rows="1"
+                  placeholder="Ask StudyMate AI anything (e.g., 'Explain recursion' or 'What assignments are due soon?')..."
+                  aria-label="Type your study question"
+                ></textarea>
+                <button class="btn btn-primary" id="chatSendBtn" type="submit">
+                  <span>Send</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. STUDY PLANNER VIEW -->
+        <section class="view" id="view-planner" aria-label="Study Planner">
+          <div class="split-layout">
+            <form class="card form-card" id="plannerForm" novalidate>
+              <div class="form-card-header">
+                <h3>Add Study Task</h3>
+                <p>Schedule focused study blocks and track completion</p>
+              </div>
+
+              <div class="form-group">
+                <label for="taskTitle">Task Title <span class="req">*</span></label>
+                <input type="text" id="taskTitle" placeholder="e.g., Review Chapter 4 Binary Trees" maxlength="100" required />
+                <span class="field-error" id="taskTitleError"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="taskSubject">Subject <span class="req">*</span></label>
+                  <select id="taskSubject" required>
+                    <option value="">Select subject</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="History">History</option>
+                    <option value="Literature">Literature</option>
+                    <option value="General Study">General Study</option>
+                  </select>
+                  <span class="field-error" id="taskSubjectError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="taskPriority">Priority</label>
+                  <select id="taskPriority">
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="taskDate">Date <span class="req">*</span></label>
+                  <input type="date" id="taskDate" required />
+                  <span class="field-error" id="taskDateError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="taskTime">Time <span class="req">*</span></label>
+                  <input type="time" id="taskTime" required />
+                  <span class="field-error" id="taskTimeError"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="taskDuration">Planned Duration (minutes)</label>
+                <input type="number" id="taskDuration" min="5" max="480" step="5" value="45" />
+                <span class="field-error" id="taskDurationError"></span>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary full-width" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add to Study Planner
+                </button>
+              </div>
+            </form>
+
+            <div class="card list-panel">
+              <div class="toolbar">
+                <div class="filter-pills" id="plannerStatusFilters">
+                  <button class="pill-filter active" data-filter="all" type="button">All</button>
+                  <button class="pill-filter" data-filter="today" type="button">Today</button>
+                  <button class="pill-filter" data-filter="pending" type="button">Pending</button>
+                  <button class="pill-filter" data-filter="completed" type="button">Completed</button>
+                </div>
+                <div class="toolbar-right">
+                  <select id="plannerSubjectFilter" class="select-compact" aria-label="Filter tasks by subject">
+                    <option value="all">All Subjects</option>
+                  </select>
+                  <input type="search" id="plannerSearchInput" class="search-compact" placeholder="Search tasks..." aria-label="Search study tasks" />
+                </div>
+              </div>
+
+              <div class="stats-strip" id="plannerStatsStrip"></div>
+              <div class="items-list" id="plannerTaskList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. NOTES MANAGER VIEW -->
+        <section class="view" id="view-notes" aria-label="Notes Manager">
+          <div class="notes-layout">
+            <div class="card notes-list-pane">
+              <div class="notes-pane-top">
+                <div class="notes-header-row">
+                  <h3>Your Study Notes</h3>
+                  <button class="btn btn-primary btn-sm" id="newNoteBtn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    New Note
+                  </button>
+                </div>
+                <input type="search" id="notesSearchInput" class="search-input" placeholder="Search notes by title, keyword, or subject..." aria-label="Search notes" />
+                <div class="subject-chips" id="notesSubjectChips"></div>
+              </div>
+              <div class="notes-cards-list" id="notesListContainer"></div>
+            </div>
+
+            <form class="card note-editor-pane" id="noteEditorForm" novalidate>
+              <div class="editor-top-bar">
+                <div>
+                  <span class="editor-mode-badge" id="noteEditorMode">Create New Note</span>
+                  <span class="muted-text" id="noteMetaInfo">0 words</span>
+                </div>
+                <div class="editor-actions">
+                  <button class="btn btn-ghost btn-sm" id="notePinBtn" type="button" title="Pin note">Pin</button>
+                  <button class="btn btn-secondary btn-sm" id="noteAskAiBtn" type="button">Ask AI</button>
+                  <button class="btn btn-danger-ghost btn-sm hidden" id="noteDeleteBtn" type="button">Delete</button>
+                </div>
+              </div>
+
+              <input type="hidden" id="noteEditId" value="" />
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="noteTitleInput">Note Title <span class="req">*</span></label>
+                  <input type="text" id="noteTitleInput" placeholder="e.g., Data Structures — Trees &amp; Graphs" maxlength="120" required />
+                  <span class="field-error" id="noteTitleError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="noteSubjectInput">Subject <span class="req">*</span></label>
+                  <select id="noteSubjectInput" required>
+                    <option value="">Choose subject</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="History">History</option>
+                    <option value="Literature">Literature</option>
+                    <option value="General Study">General Study</option>
+                  </select>
+                  <span class="field-error" id="noteSubjectError"></span>
+                </div>
+              </div>
+
+              <div class="form-group flex-grow-group">
+                <label for="noteContentInput">Note Content <span class="req">*</span></label>
+                <textarea id="noteContentInput" class="note-textarea" placeholder="Write key formulas, lecture summaries, definitions, or questions here..." required></textarea>
+                <span class="field-error" id="noteContentError"></span>
+              </div>
+
+              <div class="editor-bottom-bar">
+                <button class="btn btn-ghost" id="noteResetBtn" type="button">Clear Form</button>
+                <button class="btn btn-primary" id="noteSaveBtn" type="submit">Save Note</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 5. AI QUIZ GENERATOR VIEW -->
+        <section class="view" id="view-quiz" aria-label="AI Quiz Generator">
+          <div class="quiz-layout">
+            <form class="card quiz-setup-card" id="quizSetupForm" novalidate>
+              <div class="form-card-header">
+                <h3>AI Quiz Generator</h3>
+                <p>Enter any subject or topic to practice active recall with multiple-choice questions</p>
+              </div>
+
+              <div class="form-group">
+                <label for="quizTopicInput">Subject or Topic <span class="req">*</span></label>
+                <input type="text" id="quizTopicInput" placeholder="e.g., JavaScript, Biology, Calculus, World History, Physics" maxlength="80" required />
+                <span class="field-error" id="quizTopicError"></span>
+              </div>
+
+              <div class="quick-topic-row" id="quizTopicSuggestions">
+                <button class="chip-btn" type="button" data-topic="JavaScript">JavaScript</button>
+                <button class="chip-btn" type="button" data-topic="Biology">Biology</button>
+                <button class="chip-btn" type="button" data-topic="Calculus">Calculus</button>
+                <button class="chip-btn" type="button" data-topic="Physics">Physics</button>
+                <button class="chip-btn" type="button" data-topic="World History">World History</button>
+                <button class="chip-btn" type="button" data-topic="Data Structures">Data Structures</button>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="quizDifficultySelect">Difficulty</label>
+                  <select id="quizDifficultySelect">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate" selected>Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="quizCountSelect">Questions</label>
+                  <select id="quizCountSelect">
+                    <option value="3">3 Questions</option>
+                    <option value="5" selected>5 Questions</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="btn btn-primary full-width" type="submit" id="generateQuizBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/></svg>
+                Generate Quiz
+              </button>
+
+              <div class="quiz-history-box">
+                <h4>Recent Quiz Attempts</h4>
+                <div id="quizHistoryList" class="quiz-history-list"></div>
+              </div>
+            </form>
+
+            <div class="card quiz-stage-card" id="quizStageCard">
+              <!-- Populated dynamically by quiz.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. ASSIGNMENT TRACKER VIEW -->
+        <section class="view" id="view-assignments" aria-label="Assignment Tracker">
+          <div class="split-layout">
+            <form class="card form-card" id="assignmentForm" novalidate>
+              <div class="form-card-header">
+                <h3 id="assignmentFormHeading">Add Assignment</h3>
+                <p>Keep track of essays, labs, projects, and exam deadlines</p>
+              </div>
+
+              <input type="hidden" id="assignmentEditId" value="" />
+
+              <div class="form-group">
+                <label for="assignmentTitle">Assignment Title <span class="req">*</span></label>
+                <input type="text" id="assignmentTitle" placeholder="e.g., Operating Systems Lab 3" maxlength="100" required />
+                <span class="field-error" id="assignmentTitleError"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="assignmentSubject">Course / Subject <span class="req">*</span></label>
+                  <select id="assignmentSubject" required>
+                    <option value="">Select subject</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="History">History</option>
+                    <option value="Literature">Literature</option>
+                    <option value="General Study">General Study</option>
+                  </select>
+                  <span class="field-error" id="assignmentSubjectError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="assignmentPriority">Priority</label>
+                  <select id="assignmentPriority">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="assignmentDeadline">Deadline Date <span class="req">*</span></label>
+                  <input type="date" id="assignmentDeadline" required />
+                  <span class="field-error" id="assignmentDeadlineError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="assignmentDeadlineTime">Deadline Time</label>
+                  <input type="time" id="assignmentDeadlineTime" value="23:59" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="assignmentNotes">Notes / Requirements</label>
+                <textarea id="assignmentNotes" rows="3" placeholder="Submission link, rubric notes, or key deliverables..."></textarea>
+              </div>
+
+              <div class="form-actions row-actions">
+                <button class="btn btn-ghost hidden" id="assignmentCancelEditBtn" type="button">Cancel</button>
+                <button class="btn btn-primary full-width" id="assignmentSubmitBtn" type="submit">Add Assignment</button>
+              </div>
+            </form>
+
+            <div class="card list-panel">
+              <div class="toolbar">
+                <div class="filter-pills" id="assignmentStatusFilters">
+                  <button class="pill-filter active" data-filter="all" type="button">All</button>
+                  <button class="pill-filter" data-filter="pending" type="button">Pending</button>
+                  <button class="pill-filter" data-filter="completed" type="button">Completed</button>
+                  <button class="pill-filter" data-filter="overdue" type="button">Overdue</button>
+                </div>
+                <div class="toolbar-right">
+                  <input type="search" id="assignmentSearchInput" class="search-compact" placeholder="Search assignments..." aria-label="Search assignments" />
+                </div>
+              </div>
+
+              <div class="stats-strip" id="assignmentStatsStrip"></div>
+              <div class="items-list" id="assignmentList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. PROGRESS DASHBOARD VIEW -->
+        <section class="view" id="view-progress" aria-label="Progress Dashboard">
+          <div class="progress-top-row">
+            <div class="kpi-grid progress-kpis" id="progressKpiGrid"></div>
+          </div>
+
+          <div class="charts-grid">
+            <section class="card chart-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Weekly Study Hours</h3>
+                  <p class="panel-sub">Hours studied across the past 7 days</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="progressLogSessionBtn" type="button">+ Log Session</button>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="weeklyStudyChart" height="240" aria-label="Weekly study hours bar chart"></canvas>
+              </div>
+            </section>
+
+            <section class="card chart-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Subject Breakdown</h3>
+                  <p class="panel-sub">Study time &amp; task distribution by subject</p>
+                </div>
+              </div>
+              <div class="subject-chart-wrap">
+                <canvas id="subjectBreakdownChart" height="220" aria-label="Subject breakdown donut chart"></canvas>
+                <div class="chart-legend" id="subjectChartLegend"></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Task &amp; Assignment Mastery</h3>
+                  <p class="panel-sub">Completion milestones across your workspace</p>
+                </div>
+              </div>
+              <div id="progressMilestones"></div>
+            </section>
+
+            <section class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Recent Study Sessions</h3>
+                  <p class="panel-sub">Logged focus blocks &amp; manual study sessions</p>
+                </div>
+              </div>
+              <div class="panel-list" id="progressSessionHistory"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 8. PROFILE AND SETTINGS VIEW -->
+        <section class="view" id="view-settings" aria-label="Profile and Settings">
+          <div class="settings-grid">
+            <form class="card form-card" id="profileForm" novalidate>
+              <div class="form-card-header">
+                <h3>Student Profile</h3>
+                <p>Personalize your dashboard greeting, academic info, and daily targets</p>
+              </div>
+
+              <div class="profile-preview-row">
+                <div class="avatar-circle lg" id="settingsAvatarPreview">AR</div>
+                <div>
+                  <strong id="settingsNamePreview">Alex Rivera</strong>
+                  <p class="muted-text" id="settingsMajorPreview">Computer Science • Sophomore</p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profileName">Full Name <span class="req">*</span></label>
+                  <input type="text" id="profileName" maxlength="60" required />
+                  <span class="field-error" id="profileNameError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="profileMajor">Major / Field of Study</label>
+                  <input type="text" id="profileMajor" placeholder="e.g., Computer Science" maxlength="60" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profileLevel">Academic Level</label>
+                  <select id="profileLevel">
+                    <option value="High School">High School</option>
+                    <option value="Freshman">College Freshman</option>
+                    <option value="Sophomore">College Sophomore</option>
+                    <option value="Junior">College Junior</option>
+                    <option value="Senior">College Senior</option>
+                    <option value="Graduate">Graduate Student</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="profileDailyGoal">Daily Study Goal (hours)</label>
+                  <input type="number" id="profileDailyGoal" min="0.5" max="16" step="0.5" value="4" />
+                  <span class="field-error" id="profileGoalError"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profileMantra">Study Focus Mantra</label>
+                <input type="text" id="profileMantra" placeholder="e.g., Consistency beats intensity." maxlength="100" />
+              </div>
+
+              <button class="btn btn-primary" type="submit">Save Profile</button>
+            </form>
+
+            <div class="settings-stack">
+              <section class="card form-card">
+                <div class="form-card-header">
+                  <h3>Theme &amp; Preferences</h3>
+                  <p>Customize the futuristic visual style and study behavior</p>
+                </div>
+
+                <div class="form-group">
+                  <label>Accent Theme</label>
+                  <div class="theme-grid" id="themeSelectorGrid">
+                    <button class="theme-option active" data-theme-choice="cosmic-purple" type="button">
+                      <span class="theme-swatch cosmic-purple"></span>
+                      <span>Cosmic Purple</span>
+                    </button>
+                    <button class="theme-option" data-theme-choice="midnight-cyan" type="button">
+                      <span class="theme-swatch midnight-cyan"></span>
+                      <span>Midnight Cyan</span>
+                    </button>
+                    <button class="theme-option" data-theme-choice="aurora-emerald" type="button">
+                      <span class="theme-swatch aurora-emerald"></span>
+                      <span>Aurora Emerald</span>
+                    </button>
+                    <button class="theme-option" data-theme-choice="nebula-rose" type="button">
+                      <span class="theme-swatch nebula-rose"></span>
+                      <span>Nebula Rose</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="toggle-list">
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Smooth Animations</strong>
+                      <span>Enable card transitions and ambient gradient motion</span>
+                    </div>
+                    <input type="checkbox" id="prefAnimationsToggle" checked />
+                  </label>
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Compact Density</strong>
+                      <span>Tighter padding for viewing more tasks at once</span>
+                    </div>
+                    <input type="checkbox" id="prefCompactToggle" />
+                  </label>
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Toast Notifications</strong>
+                      <span>Show helpful feedback when tasks or notes are saved</span>
+                    </div>
+                    <input type="checkbox" id="prefToastsToggle" checked />
+                  </label>
+                </div>
+              </section>
+
+              <section class="card form-card">
+                <div class="form-card-header">
+                  <h3>Data Backup &amp; Cloud Readiness</h3>
+                  <p>Export your local data or inspect Firebase &amp; Gemini integration readiness</p>
+                </div>
+
+                <div class="integration-status-list">
+                  <div class="integration-row">
+                    <div>
+                      <strong>Firebase Auth &amp; Firestore</strong>
+                      <span class="muted-text" id="firebaseStatusText">Stub ready (LocalStorage mode active)</span>
+                    </div>
+                    <span class="status-pill">Ready</span>
+                  </div>
+                  <div class="integration-row">
+                    <div>
+                      <strong>Gemini AI Backend Proxy</strong>
+                      <span class="muted-text" id="geminiStatusText">Configured for /api/gemini (No client API keys)</span>
+                    </div>
+                    <span class="status-pill">Secure</span>
+                  </div>
+                </div>
+
+                <div class="data-actions-row">
+                  <button class="btn btn-secondary btn-sm" id="exportDataBtn" type="button">Export JSON</button>
+                  <label class="btn btn-secondary btn-sm file-btn">
+                    Import JSON
+                    <input type="file" id="importDataInput" accept="application/json" hidden />
+                  </label>
+                  <button class="btn btn-ghost btn-sm" id="restoreDemoBtn" type="button">Load Sample Data</button>
+                  <button class="btn btn-danger-ghost btn-sm" id="clearAllDataBtn" type="button">Reset Workspace</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Log Study Session Modal -->
+  <div class="modal-overlay hidden" id="logSessionModal" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+    <div class="modal-card card">
+      <div class="modal-header">
+        <h3 id="logModalTitle">Log Study Session</h3>
+        <button class="icon-btn" id="closeLogModalBtn" aria-label="Close modal" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="logSessionForm" novalidate>
+        <div class="form-group">
+          <label for="logSubject">Subject <span class="req">*</span></label>
+          <select id="logSubject" required>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Biology">Biology</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="History">History</option>
+            <option value="Literature">Literature</option>
+            <option value="General Study">General Study</option>
+          </select>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="logMinutes">Minutes Studied <span class="req">*</span></label>
+            <input type="number" id="logMinutes" min="5" max="720" value="60" required />
+            <span class="field-error" id="logMinutesError"></span>
+          </div>
+          <div class="form-group">
+            <label for="logDate">Date <span class="req">*</span></label>
+            <input type="date" id="logDate" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="logTopic">Topic Covered (optional)</label>
+          <input type="text" id="logTopic" placeholder="e.g., Practice problems &amp; flashcards" maxlength="80" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" id="cancelLogModalBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card card modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <button class="icon-btn" id="closeConfirmModalBtn" aria-label="Close confirmation dialog" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-body-text" id="confirmModalMessage">Are you sure you want to proceed?</p>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="confirmCancelBtn" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirmOkBtn" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modular JavaScript -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
